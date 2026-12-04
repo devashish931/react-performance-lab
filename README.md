@@ -1,31 +1,54 @@
-# React Performance Lab
+# Northstar Commerce — React Performance Lab
 
-An AI-bootstrapped React application created as a practical playground for exploring, understanding, and improving frontend performance.
+A deliberately overbuilt, intentionally unoptimized commerce admin dashboard. Your task is to profile it, identify bottlenecks, and improve it without changing user-visible behavior.
 
-The project starts with an intentionally unoptimized application that simulates a real-world e-commerce dashboard, including data-heavy tables, charts, search, filtering, and other interactive features.
+## Run locally
 
-The primary goal is to identify performance bottlenecks, investigate their root causes, and apply optimization techniques with measurable results rather than relying on assumptions.
+```bash
+yarn install
+yarn run dev
+```
 
-### What I want to achieve
+Open the local URL printed by Vite. Production bundle:
 
-- **Identify bottlenecks:** Understand how rendering, state management, large datasets, dependencies, and network resources affect application performance.
-- **Apply optimizations:** Experiment with React rendering patterns, memoization, code splitting, lazy loading, virtualization, debouncing, and other techniques.
-- **Measure improvements:** Use tools such as Lighthouse, Chrome DevTools, React DevTools Profiler, and bundle analyzers to evaluate performance.
-- **Automate benchmarking:** Build a system to run performance audits, collect metrics, maintain historical results, and detect performance regressions.
-- **Compare results:** Track performance before and after each optimization using consistent testing conditions.
-- **Document the learning process:** Record the problems, investigation, implementation decisions, trade-offs, and measurable outcomes of each experiment.
+```bash
+yarn run build
+yarn run preview
+```
 
-### The approach
+## What is included
 
-Rather than optimizing everything at once, I'll tackle one performance issue at a time:
+- Dashboard with KPI cards, revenue chart, activity feed and recent orders
+- Product catalog with 2,400 generated records, search, category/status filters, sorting, selection and pagination
+- Orders with search, status filtering and pagination
+- Customers with search, sorting and pagination
+- Analytics with charts
+- Responsive sidebar, theme toggle, notification toast and basic navigation
+- Generated local data; no API key or backend required
 
-1. Establish a performance baseline.
-2. Identify and investigate bottlenecks.
-3. Implement a targeted optimization.
-4. Run benchmarks under consistent conditions.
-5. Compare results against previous measurements.
-6. Document findings and move to the next optimization.
+## Deliberate optimization opportunities
 
-The intention is to turn this into an ongoing engineering experiment: starting with an intentionally inefficient application and gradually transforming it into a faster, more responsive, and more efficient React application.
+This app is intentionally not a model implementation. Find and validate the problems rather than blindly changing code.
 
-**The focus is on understanding why an optimization works, when it makes sense, and whether the results actually justify the change.**
+1. **Bundle** — several overlapping chart/icon/UI/date/utility libraries are installed. Some imports are unused or unnecessarily broad. Inspect the production bundle and dependency graph.
+2. **Rendering** — large datasets are filtered/sorted during render; table rows and dashboard children are recreated frequently; state is held high in the component tree.
+3. **Lists** — product catalog has 2,400 records and customers/orders have hundreds. No virtualization.
+4. **Images** — product thumbnails are eagerly rendered with no lazy loading, responsive sizing, or explicit dimensions.
+5. **Charts** — charting code is loaded with the main app instead of being isolated behind route-level loading.
+6. **Routing** — routes are not lazy-loaded.
+7. **Assets** — remote font import blocks/affects rendering; no local font strategy.
+8. **UX/perf** — search updates on every keystroke; no debounce; no loading/empty/error states; no performance instrumentation.
+9. **Data** — random data is generated at module evaluation and image URLs are remote.
+10. **Accessibility** — inspect labels, table semantics, keyboard behavior, focus states and controls.
+
+## Suggested challenge sequence
+
+- Capture a baseline Lighthouse report and Chrome Performance recording.
+- Run `yarn run build` and record JS/CSS chunk sizes.
+- Use React DevTools Profiler to find expensive commits.
+- Optimize one issue at a time and record before/after evidence.
+- Keep behavior and accessibility intact while improving performance.
+
+## Important
+
+This is a local frontend demo only. Data and actions are simulated in memory; there is no authentication, persistence, payment processing, or real commerce backend. Randomized demo values will change on refresh.
