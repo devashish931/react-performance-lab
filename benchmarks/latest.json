@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "run": {
-    "id": "47518492079",
+    "id": "47526077428",
     "attempt": "1",
-    "commit": "47712b712df46161c7963655cfacfa078e1a9ef9",
+    "commit": "6b13553c82b02937a61e58e43f4aed8b543d0ca7",
     "branch": "performance-check",
-    "timestamp": "2026-12-05T12:15:06.925Z"
+    "timestamp": "2026-12-05T13:39:26.346Z"
   },
   "application": {
     "name": "react-performance-lab",
@@ -15,17 +15,17 @@
     "successfulRuns": 3,
     "url": "http://127.0.0.1:4173/",
     "scores": {
-      "performance": "76%",
+      "performance": "77%",
       "accessibility": "85%",
       "bestPractices": "96%",
       "seo": "73%"
     },
     "metrics": {
-      "firstContentfulPaint": "4.06 s",
-      "largestContentfulPaint": "4.06 s",
+      "firstContentfulPaint": "4.05 s",
+      "largestContentfulPaint": "4.05 s",
       "cumulativeLayoutShift": "0.0134",
-      "totalBlockingTime": "138 ms",
-      "speedIndex": "4.06 s"
+      "totalBlockingTime": "60 ms",
+      "speedIndex": "4.05 s"
     }
   },
   "bundle": {
