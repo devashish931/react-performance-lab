@@ -1,0 +1,90 @@
+name: React Performance Audit
+
+on:
+  push:
+    branches:
+      - performance-check
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Prevent simultaneous runs from generating the same version.
+concurrency:
+  group: performance-benchmark-history
+  cancel-in-progress: false
+
+jobs:
+  performance-audit:
+    name: Build and Benchmark
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout application repository
+      - name: Checkout application
+        uses: actions/checkout@v4
+
+      # Configure Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      # Enable Yarn
+      - name: Enable Corepack
+        run: corepack enable
+
+      # Install dependencies
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      # Build production application and generate bundle analysis
+      - name: Build application
+        run: yarn analyze
+
+      # Run Lighthouse audits
+      - name: Run Lighthouse CI
+        run: yarn lhci autorun
+
+      # Collect all metrics into one JSON file.
+      # The script deletes .lighthouseci after successful collection.
+      - name: Collect performance metrics
+        run: yarn collect-perf-stats
+
+      # Checkout performance history branch
+      - name: Checkout performance history
+        uses: actions/checkout@v4
+        with:
+          ref: performance-history
+          path: performance-history-repo
+          fetch-depth: 0
+
+      # Generate next version and save benchmark
+      - name: Save versioned benchmark
+        run: |
+          cd performance-history-repo
+
+          VERSION=$(cat version.txt)
+          NEXT_VERSION=$((VERSION + 1))
+
+          echo "$NEXT_VERSION" > version.txt
+
+          mkdir -p "benchmarks/v${NEXT_VERSION}"
+
+          cp ../benchmark-result.json \
+            "benchmarks/v${NEXT_VERSION}/benchmark-result.json"
+
+          cp ../benchmark-result.json benchmarks/latest.json
+
+          echo "Created performance benchmark v${NEXT_VERSION}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add version.txt benchmarks/
+
+          git commit -m "perf: record benchmark v${NEXT_VERSION}"
+
+          git push origin HEAD:performance-history

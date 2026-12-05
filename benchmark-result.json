@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "id": "local",
+    "attempt": "1",
+    "commit": "local",
+    "branch": "local",
+    "timestamp": "2026-12-05T11:45:57.039Z"
+  },
+  "application": {
+    "name": "react-performance-lab",
+    "version": "1.0.0"
+  },
+  "lighthouse": {
+    "successfulRuns": 3,
+    "url": "http://127.0.0.1:4173/",
+    "scores": {
+      "performance": "76%",
+      "accessibility": "85%",
+      "bestPractices": "96%",
+      "seo": "73%"
+    },
+    "metrics": {
+      "firstContentfulPaint": "4.14 s",
+      "largestContentfulPaint": "4.14 s",
+      "cumulativeLayoutShift": "0.012",
+      "totalBlockingTime": "57 ms",
+      "speedIndex": "4.14 s"
+    }
+  },
+  "bundle": {
+    "assets": {
+      "totalFiles": 4,
+      "totalSize": 986518
+    },
+    "javascript": {
+      "count": 1,
+      "raw": "728.07 KB",
+      "gzip": "213.04 KB",
+      "brotli": "177.80 KB"
+    },
+    "css": {
+      "count": 1,
+      "raw": "7.72 KB",
+      "gzip": "2.30 KB",
+      "brotli": "1.96 KB"
+    },
+    "images": {
+      "count": 0,
+      "raw": "0 B",
+      "gzip": "0 B",
+      "brotli": "0 B"
+    },
+    "largestChunks": [
+      {
+        "name": "assets/index-B8sgUA-E.js",
+        "raw": "728.07 KB",
+        "gzip": "213.04 KB",
+        "brotli": "177.80 KB"
+      }
+    ]
+  }
+}
