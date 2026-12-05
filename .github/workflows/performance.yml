@@ -62,7 +62,6 @@ jobs:
           fetch-depth: 0
 
       # Generate next version and save benchmark
-
       - name: Save benchmark history
         shell: bash
         run: |
@@ -75,26 +74,26 @@ jobs:
 
           mkdir -p "benchmarks/v${NEXT_VERSION}"
 
+          cp ../benchmark-result.json \
+            "benchmarks/v${NEXT_VERSION}/benchmark-result.json"
+
+          cp ../benchmark-result.json benchmarks/latest.json
+
           if [ "$VERSION" -gt 0 ]; then
-            yarn compare-perf-stats \
-              ../benchmark-result.json \
+            node ../scripts/compare-performance.cjs \
+              "benchmarks/v${NEXT_VERSION}/benchmark-result.json" \
               "benchmarks/v${VERSION}/benchmark-result.json" \
               "benchmarks/v${NEXT_VERSION}/comparison.json" \
               "$NEXT_VERSION" \
               "$VERSION"
           else
-            yarn compare-perf-stats \
-              ../benchmark-result.json \
+            node ../scripts/compare-performance.cjs \
+              "benchmarks/v${NEXT_VERSION}/benchmark-result.json" \
               - \
               "benchmarks/v${NEXT_VERSION}/comparison.json" \
               "$NEXT_VERSION" \
               -
           fi
-
-          cp ../benchmark-result.json \
-            "benchmarks/v${NEXT_VERSION}/benchmark-result.json"
-
-          cp ../benchmark-result.json benchmarks/latest.json
 
           echo "$NEXT_VERSION" > version.txt
 
