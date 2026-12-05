@@ -45,3 +45,6 @@ test-results/
 # Local environment
 .vercel/
 .netlify/
+
+# Lighthouse temporary reports
+.lighthouseci/
