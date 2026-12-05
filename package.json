@@ -10,6 +10,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "collect-perf-stats": "node scripts/collect-performance.cjs",
+    "compare-perf-stats": "node scripts/compare-performance.cjs",
     "analyze": "ANALYZE=true vite build"
   },
   "dependencies": {
