@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "comparison": {
+    "currentVersion": 3,
+    "previousVersion": 2,
+    "timestamp": "2026-12-05T14:29:57.018Z",
+    "currentCommit": "5f452674d95741be8ce449a4a09c2b1e054b943e",
+    "previousCommit": "6b13553c82b02937a61e58e43f4aed8b543d0ca7",
+    "currentTimestamp": "2026-12-05T14:29:56.452Z",
+    "previousTimestamp": "2026-12-05T13:39:26.346Z"
+  },
+  "summary": {
+    "improved": 3,
+    "regressed": 9,
+    "unchanged": 14,
+    "unavailable": 0,
+    "baseline": 0
+  },
+  "metrics": {
+    "lighthouse.scores.performance": {
+      "previous": "77%",
+      "current": "73%",
+      "difference": -4,
+      "differenceDisplay": "-4%",
+      "changePercent": -5.19,
+      "unit": "%",
+      "direction": "higher-is-better",
+      "status": "regressed"
+    },
+    "lighthouse.scores.accessibility": {
+      "previous": "85%",
+      "current": "85%",
+      "difference": 0,
+      "differenceDisplay": "0%",
+      "changePercent": 0,
+      "unit": "%",
+      "direction": "higher-is-better",
+      "status": "unchanged"
+    },
+    "lighthouse.scores.bestPractices": {
+      "previous": "96%",
+      "current": "96%",
+      "difference": 0,
+      "differenceDisplay": "0%",
+      "changePercent": 0,
+      "unit": "%",
+      "direction": "higher-is-better",
+      "status": "unchanged"
+    },
+    "lighthouse.scores.seo": {
+      "previous": "73%",
+      "current": "73%",
+      "difference": 0,
+      "differenceDisplay": "0%",
+      "changePercent": 0,
+      "unit": "%",
+      "direction": "higher-is-better",
+      "status": "unchanged"
+    },
+    "lighthouse.metrics.firstContentfulPaint": {
+      "previous": "4.05 s",
+      "current": "4.02 s",
+      "difference": -30,
+      "differenceDisplay": "-30 ms",
+      "changePercent": -0.74,
+      "unit": "ms",
+      "direction": "lower-is-better",
+      "status": "improved"
+    },
+    "lighthouse.metrics.largestContentfulPaint": {
+      "previous": "4.05 s",
+      "current": "4.02 s",
+      "difference": -30,
+      "differenceDisplay": "-30 ms",
+      "changePercent": -0.74,
+      "unit": "ms",
+      "direction": "lower-is-better",
+      "status": "improved"
+    },
+    "lighthouse.metrics.cumulativeLayoutShift": {
+      "previous": "0.0134",
+      "current": "0.0134",
+      "difference": 0,
+      "differenceDisplay": "0",
+      "changePercent": 0,
+      "unit": "score",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "lighthouse.metrics.totalBlockingTime": {
+      "previous": "60 ms",
+      "current": "235 ms",
+      "difference": 175,
+      "differenceDisplay": "175 ms",
+      "changePercent": 291.67,
+      "unit": "ms",
+      "direction": "lower-is-better",
+      "status": "regressed"
+    },
+    "lighthouse.metrics.speedIndex": {
+      "previous": "4.05 s",
+      "current": "4.02 s",
+      "difference": -30,
+      "differenceDisplay": "-30 ms",
+      "changePercent": -0.74,
+      "unit": "ms",
+      "direction": "lower-is-better",
+      "status": "improved"
+    },
+    "bundle.assets.totalFiles": {
+      "previous": "4",
+      "current": "4",
+      "difference": 0,
+      "differenceDisplay": "0 files",
+      "changePercent": 0,
+      "unit": "files",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.assets.totalSize": {
+      "previous": "986639",
+      "current": "1004796",
+      "difference": 18157,
+      "differenceDisplay": "17.73 KB",
+      "changePercent": 1.84,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "regressed"
+    },
+    "bundle.javascript.count": {
+      "previous": "1",
+      "current": "1",
+      "difference": 0,
+      "differenceDisplay": "0 files",
+      "changePercent": 0,
+      "unit": "files",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.javascript.raw": {
+      "previous": "728.07 KB",
+      "current": "746.65 KB",
+      "difference": 19025.92,
+      "differenceDisplay": "18.58 KB",
+      "changePercent": 2.55,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "regressed"
+    },
+    "bundle.javascript.gzip": {
+      "previous": "213.85 KB",
+      "current": "220.75 KB",
+      "difference": 7065.6,
+      "differenceDisplay": "6.9 KB",
+      "changePercent": 3.23,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "regressed"
+    },
+    "bundle.javascript.brotli": {
+      "previous": "177.80 KB",
+      "current": "183.32 KB",
+      "difference": 5652.48,
+      "differenceDisplay": "5.52 KB",
+      "changePercent": 3.1,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "regressed"
+    },
+    "bundle.css.count": {
+      "previous": "1",
+      "current": "1",
+      "difference": 0,
+      "differenceDisplay": "0 files",
+      "changePercent": 0,
+      "unit": "files",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.css.raw": {
+      "previous": "7.72 KB",
+      "current": "7.72 KB",
+      "difference": 0,
+      "differenceDisplay": "0 B",
+      "changePercent": 0,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.css.gzip": {
+      "previous": "2.30 KB",
+      "current": "2.30 KB",
+      "difference": 0,
+      "differenceDisplay": "0 B",
+      "changePercent": 0,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.css.brotli": {
+      "previous": "1.96 KB",
+      "current": "1.96 KB",
+      "difference": 0,
+      "differenceDisplay": "0 B",
+      "changePercent": 0,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.images.count": {
+      "previous": "0",
+      "current": "0",
+      "difference": 0,
+      "differenceDisplay": "0 files",
+      "changePercent": null,
+      "unit": "files",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.images.raw": {
+      "previous": "0 B",
+      "current": "0 B",
+      "difference": 0,
+      "differenceDisplay": "0 B",
+      "changePercent": null,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.images.gzip": {
+      "previous": "0 B",
+      "current": "0 B",
+      "difference": 0,
+      "differenceDisplay": "0 B",
+      "changePercent": null,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.images.brotli": {
+      "previous": "0 B",
+      "current": "0 B",
+      "difference": 0,
+      "differenceDisplay": "0 B",
+      "changePercent": null,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "unchanged"
+    },
+    "bundle.largestChunks.0.raw": {
+      "previous": "728.07 KB",
+      "current": "746.65 KB",
+      "difference": 19025.92,
+      "differenceDisplay": "18.58 KB",
+      "changePercent": 2.55,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "regressed"
+    },
+    "bundle.largestChunks.0.gzip": {
+      "previous": "213.85 KB",
+      "current": "220.75 KB",
+      "difference": 7065.6,
+      "differenceDisplay": "6.9 KB",
+      "changePercent": 3.23,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "regressed"
+    },
+    "bundle.largestChunks.0.brotli": {
+      "previous": "177.80 KB",
+      "current": "183.32 KB",
+      "difference": 5652.48,
+      "differenceDisplay": "5.52 KB",
+      "changePercent": 3.1,
+      "unit": "bytes",
+      "direction": "lower-is-better",
+      "status": "regressed"
+    }
+  }
+}

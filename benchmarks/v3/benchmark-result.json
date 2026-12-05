@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "id": "47530699397",
+    "attempt": "1",
+    "commit": "5f452674d95741be8ce449a4a09c2b1e054b943e",
+    "branch": "performance-check",
+    "timestamp": "2026-12-05T14:29:56.452Z"
+  },
+  "application": {
+    "name": "react-performance-lab",
+    "version": "1.0.0"
+  },
+  "lighthouse": {
+    "successfulRuns": 3,
+    "url": "http://127.0.0.1:4173/",
+    "scores": {
+      "performance": "73%",
+      "accessibility": "85%",
+      "bestPractices": "96%",
+      "seo": "73%"
+    },
+    "metrics": {
+      "firstContentfulPaint": "4.02 s",
+      "largestContentfulPaint": "4.02 s",
+      "cumulativeLayoutShift": "0.0134",
+      "totalBlockingTime": "235 ms",
+      "speedIndex": "4.02 s"
+    }
+  },
+  "bundle": {
+    "assets": {
+      "totalFiles": 4,
+      "totalSize": 1004796
+    },
+    "javascript": {
+      "count": 1,
+      "raw": "746.65 KB",
+      "gzip": "220.75 KB",
+      "brotli": "183.32 KB"
+    },
+    "css": {
+      "count": 1,
+      "raw": "7.72 KB",
+      "gzip": "2.30 KB",
+      "brotli": "1.96 KB"
+    },
+    "images": {
+      "count": 0,
+      "raw": "0 B",
+      "gzip": "0 B",
+      "brotli": "0 B"
+    },
+    "largestChunks": [
+      {
+        "name": "assets/index-DdrmTnLh.js",
+        "raw": "746.65 KB",
+        "gzip": "220.75 KB",
+        "brotli": "183.32 KB"
+      }
+    ]
+  }
+}
