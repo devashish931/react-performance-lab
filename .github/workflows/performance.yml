@@ -79,6 +79,7 @@ jobs:
 
           cp ../benchmark-result.json benchmarks/latest.json
 
+          # Previous version comparison
           if [ "$VERSION" -gt 0 ]; then
             node ../scripts/compare-performance.cjs \
               "benchmarks/v${NEXT_VERSION}/benchmark-result.json" \
@@ -86,13 +87,16 @@ jobs:
               "benchmarks/v${NEXT_VERSION}/comparison.json" \
               "$NEXT_VERSION" \
               "$VERSION"
-          else
+          fi
+
+          # Absolute comparison against baseline v1
+          if [ "$NEXT_VERSION" -gt 1 ]; then
             node ../scripts/compare-performance.cjs \
               "benchmarks/v${NEXT_VERSION}/benchmark-result.json" \
-              - \
-              "benchmarks/v${NEXT_VERSION}/comparison.json" \
+              "benchmarks/v1/benchmark-result.json" \
+              "benchmarks/v${NEXT_VERSION}/absolute-comparison.json" \
               "$NEXT_VERSION" \
-              -
+              "1"
           fi
 
           echo "$NEXT_VERSION" > version.txt
@@ -101,5 +105,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add version.txt benchmarks/
+
           git commit -m "perf: record benchmark v${NEXT_VERSION}"
           git push origin HEAD:performance-history
