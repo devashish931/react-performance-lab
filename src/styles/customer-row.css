@@ -1,0 +1,14 @@
+@import "./shared.css";
+
+.customer-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.customer-cell small {
+  display: block;
+  color: #aaa;
+  margin-top: 4px;
+  font-size: 10px;
+}

@@ -1,0 +1,33 @@
+.searchbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #f8f8fb;
+  border: 1px solid #eeeef3;
+  border-radius: 8px;
+  padding: 0 11px;
+  color: #999;
+}
+
+.searchbox input {
+  border: 0;
+  background: transparent;
+  outline: 0;
+  height: 36px;
+  width: 180px;
+  font: inherit;
+}
+
+.toolbar .searchbox {
+  margin-right: auto;
+}
+
+@media (max-width: 700px) {
+  .toolbar .searchbox {
+    width: 100%;
+  }
+
+  .toolbar .searchbox input {
+    width: 100%;
+  }
+}

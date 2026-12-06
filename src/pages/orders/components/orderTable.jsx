@@ -1,4 +1,5 @@
-import OrderRow from "./components/orderRow";
+import OrderRow from "./orderRow";
+import "../../../styles/data-table.css";
 
 export default function OrderTable({ rows }) {
   return (

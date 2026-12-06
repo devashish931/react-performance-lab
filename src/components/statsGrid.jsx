@@ -1,4 +1,5 @@
 import Stat from "./stat";
+import "../styles/stats-grid.css";
 
 export default function StatsGrid({ stats }) {
   return (

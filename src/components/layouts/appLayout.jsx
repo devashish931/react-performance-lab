@@ -1,8 +1,9 @@
 import { useState } from "react";
-
 import usePageTitle from "../../hooks/usePageTitle";
 import Sidebar from "../sidebar/sidebar";
 import Header from "../header/header";
+import "../../styles/app-layout.css";
+import "../../styles/panel.css";
 
 function AppLayout({ children }) {
   const [collapsed, setCollapsed] = useState(false);

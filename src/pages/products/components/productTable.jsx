@@ -1,4 +1,5 @@
 import ProductRow from "./productRow";
+import "../../../styles/data-table.css";
 
 export default function ProductTable({ products, selected, onSelectionChange }) {
   return (

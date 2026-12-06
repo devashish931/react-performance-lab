@@ -3,6 +3,7 @@ import { Menu } from "lucide-react";
 import GlobalSearch from "./globalSearch";
 import NotificationButton from "./notificationButton";
 import Breadcrumb from "./breadcrumb";
+import "../../styles/header.css";
 
 function Header({ pageTitle, onMenuClick, search, onSearchChange, onNotificationClick }) {
   return (

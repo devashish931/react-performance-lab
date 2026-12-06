@@ -20,13 +20,14 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import OrderTable from "../orders/orderTable";
+import OrderTable from "../orders/components/orderTable";
 import { useEffect, useState } from "react";
 import { formatDistanceToNow } from "date-fns";
-import Stat from "../../components/stat";
 import StatsGrid from "../../components/statsGrid";
 import { orders } from "../../data/orders";
 import { activity } from "../../data/activity";
+import "../../styles/dashboard.css";
+import { useDeferredRender } from "../../hooks/useDeferredRender";
 
 const revenue = Array.from({ length: 12 }, (_, i) => ({
   month: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i],
@@ -37,12 +38,7 @@ const revenue = Array.from({ length: 12 }, (_, i) => ({
 export default function Dashboard() {
   const [range, setRange] = useState("Last 12 months");
   const [expanded, setExpanded] = useState(false);
-  const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => setTick((t) => t + 1), 30000);
-    return () => clearInterval(id);
-  }, []);
+  const { ready } = useDeferredRender({ strategy: "idle" });
 
   const recent = orders.slice(0, 7).map((o) => ({
     ...o,
@@ -94,19 +90,21 @@ export default function Dashboard() {
           </div>
           <div className="chart">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={revenue}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="month" axisLine={false} tickLine={false} />
-                <YAxis axisLine={false} tickLine={false} />
-                <Tooltip />
-                <Line
-                  type="monotone"
-                  dataKey="revenue"
-                  stroke="#6558d3"
-                  strokeWidth={3}
-                  dot={false}
-                />
-              </LineChart>
+              {ready && (
+                <LineChart data={revenue}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="month" axisLine={false} tickLine={false} />
+                  <YAxis axisLine={false} tickLine={false} />
+                  <Tooltip />
+                  <Line
+                    type="monotone"
+                    dataKey="revenue"
+                    stroke="#6558d3"
+                    strokeWidth={3}
+                    dot={false}
+                  />
+                </LineChart>
+              )}
             </ResponsiveContainer>
           </div>
         </section>

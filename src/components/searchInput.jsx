@@ -1,4 +1,5 @@
 import { Search } from "lucide-react";
+import "../styles/search-input.css";
 
 export default function SearchInput({ value, onChange, placeholder = "Search..." }) {
   return (

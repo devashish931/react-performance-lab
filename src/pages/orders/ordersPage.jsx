@@ -1,13 +1,13 @@
-import PageTitle from "../../../components/pageTitle";
-import Button from "../../../components/button";
-import StatsGrid from "../../../components/statsGrid";
-import OrderTable from "../orderTable";
-import TablePagination from "../../../components/tablePagination";
-import { useDataTable } from "../../../hooks/useDataTable";
-import FilterSelect from "../../../components/filterSelect";
+import PageTitle from "../../components/pageTitle";
+import Button from "../../components/button";
+import StatsGrid from "../../components/statsGrid";
+import OrderTable from "./components/orderTable";
+import TablePagination from "../../components/tablePagination";
+import { useDataTable } from "../../hooks/useDataTable";
+import FilterSelect from "../../components/filterSelect";
 import { Activity, ArrowDownRight, CalendarDays, Download, ShoppingCart } from "lucide-react";
-import SearchInput from "../../../components/searchInput";
-import { orders } from "../../../data/orders";
+import SearchInput from "../../components/searchInput";
+import { orders } from "../../data/orders";
 
 export default function Orders() {
   const { query, updateQuery, sort, setSort, page, setPage, filtered } = useDataTable({
