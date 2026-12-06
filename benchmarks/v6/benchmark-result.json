@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "id": "47691810402",
+    "attempt": "1",
+    "commit": "2e81218b45985379f783cd443ce2fe99f4f893b7",
+    "branch": "main",
+    "timestamp": "2026-12-06T19:31:27.411Z"
+  },
+  "application": {
+    "name": "react-performance-lab",
+    "version": "1.0.0"
+  },
+  "lighthouse": {
+    "successfulRuns": 3,
+    "url": "http://127.0.0.1:4173/",
+    "scores": {
+      "performance": "70%",
+      "accessibility": "85%",
+      "bestPractices": "96%",
+      "seo": "82%"
+    },
+    "metrics": {
+      "firstContentfulPaint": "2.01 s",
+      "largestContentfulPaint": "9.68 s",
+      "cumulativeLayoutShift": "0",
+      "totalBlockingTime": "201 ms",
+      "speedIndex": "2.01 s"
+    }
+  },
+  "bundle": {
+    "assets": {
+      "totalFiles": 27,
+      "totalSize": 1049194
+    },
+    "javascript": {
+      "count": 16,
+      "raw": "682.64 KB",
+      "gzip": "206.29 KB",
+      "brotli": "174.10 KB"
+    },
+    "css": {
+      "count": 8,
+      "raw": "9.09 KB",
+      "gzip": "3.80 KB",
+      "brotli": "3.01 KB"
+    },
+    "images": {
+      "count": 0,
+      "raw": "0 B",
+      "gzip": "0 B",
+      "brotli": "0 B"
+    },
+    "largestChunks": [
+      {
+        "name": "assets/generateCategoricalChart-CqW-2vbM.js",
+        "raw": "389.18 KB",
+        "gzip": "106.88 KB",
+        "brotli": "87.40 KB"
+      },
+      {
+        "name": "assets/index-D2y2_Obq.js",
+        "raw": "200.98 KB",
+        "gzip": "66.03 KB",
+        "brotli": "57.53 KB"
+      },
+      {
+        "name": "assets/analyticsPage-DLXaNAGo.js",
+        "raw": "28.94 KB",
+        "gzip": "8.30 KB",
+        "brotli": "7.35 KB"
+      },
+      {
+        "name": "assets/format-BnrTnjFM.js",
+        "raw": "19.96 KB",
+        "gzip": "5.67 KB",
+        "brotli": "5.07 KB"
+      },
+      {
+        "name": "assets/dashboardPage-BGYFrXU-.js",
+        "raw": "19.33 KB",
+        "gzip": "7.49 KB",
+        "brotli": "6.66 KB"
+      },
+      {
+        "name": "assets/productsPage-DQI_JOto.js",
+        "raw": "7.52 KB",
+        "gzip": "3.47 KB",
+        "brotli": "2.86 KB"
+      },
+      {
+        "name": "assets/customersPage-BmHgsOh9.js",
+        "raw": "4.22 KB",
+        "gzip": "1.98 KB",
+        "brotli": "1.68 KB"
+      },
+      {
+        "name": "assets/tablePagination-BN9vfqTl.js",
+        "raw": "3.02 KB",
+        "gzip": "1.53 KB",
+        "brotli": "1.31 KB"
+      },
+      {
+        "name": "assets/statsGrid-C8zPXuir.js",
+        "raw": "2.99 KB",
+        "gzip": "1.25 KB",
+        "brotli": "1.07 KB"
+      },
+      {
+        "name": "assets/orders-TsNvJ2vi.js",
+        "raw": "2.52 KB",
+        "gzip": "1.24 KB",
+        "brotli": "1.05 KB"
+      }
+    ]
+  }
+}
