@@ -12,16 +12,17 @@ import {
 import Button from "../../components/button";
 import PageTitle from "../../components/pageTitle";
 import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
   Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+  Filler,
+} from "chart.js";
+import { Line } from "react-chartjs-2";
 import OrderTable from "../orders/components/orderTable";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import StatsGrid from "../../components/statsGrid";
 import { orders } from "../../data/orders";
@@ -29,11 +30,59 @@ import { activity } from "../../data/activity";
 import "../../styles/dashboard.css";
 import { useDeferredRender } from "../../hooks/useDeferredRender";
 
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Filler);
+
 const revenue = Array.from({ length: 12 }, (_, i) => ({
   month: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i],
   revenue: 18000 + Math.round(Math.random() * 35000),
   orders: 300 + Math.round(Math.random() * 600),
 }));
+
+const chartData = {
+  labels: revenue.map((item) => item.month),
+  datasets: [
+    {
+      label: "Revenue",
+      data: revenue.map((item) => item.revenue),
+      borderColor: "#6558d3",
+      borderWidth: 3,
+      pointRadius: 0,
+      tension: 0.4,
+    },
+  ],
+};
+
+const chartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      display: false,
+    },
+    tooltip: {
+      enabled: true,
+    },
+  },
+  scales: {
+    x: {
+      grid: {
+        display: false,
+      },
+      border: {
+        display: false,
+      },
+    },
+    y: {
+      border: {
+        display: false,
+      },
+      grid: {
+        color: "rgba(128, 128, 128, 0.15)",
+        borderDash: [3, 3],
+      },
+    },
+  },
+};
 
 export default function Dashboard() {
   const [range, setRange] = useState("Last 12 months");
@@ -88,25 +137,7 @@ export default function Dashboard() {
               <ChevronDown size={14} />
             </button>
           </div>
-          <div className="chart">
-            <ResponsiveContainer width="100%" height="100%">
-              {ready && (
-                <LineChart data={revenue}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="month" axisLine={false} tickLine={false} />
-                  <YAxis axisLine={false} tickLine={false} />
-                  <Tooltip />
-                  <Line
-                    type="monotone"
-                    dataKey="revenue"
-                    stroke="#6558d3"
-                    strokeWidth={3}
-                    dot={false}
-                  />
-                </LineChart>
-              )}
-            </ResponsiveContainer>
-          </div>
+          <div className="chart">{ready && <Line data={chartData} options={chartOptions} />}</div>
         </section>
         <section className="panel activity-panel">
           <div className="panel-head">

@@ -2,25 +2,81 @@ import { Activity, ArrowDownRight, CalendarDays, ChartNoAxesCombined, Eye } from
 import Button from "../../components/button";
 import PageTitle from "../../components/pageTitle";
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  LineElement,
+  PointElement,
+  ArcElement,
+  Title,
   Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+  Legend,
+} from "chart.js";
 import { useState } from "react";
 import StatsGrid from "../../components/statsGrid";
+import { Bar, Pie } from "react-chartjs-2";
 
 const revenue = Array.from({ length: 12 }, (_, i) => ({
   month: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i],
   revenue: 18000 + Math.round(Math.random() * 35000),
   orders: 300 + Math.round(Math.random() * 600),
 }));
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  LineElement,
+  PointElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend
+);
+
+const revenueChartoptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      display: false,
+    },
+    tooltip: {
+      enabled: true,
+    },
+  },
+  scales: {
+    x: {
+      grid: {
+        display: false,
+      },
+    },
+    y: {
+      beginAtZero: true,
+      grid: {
+        drawBorder: false,
+      },
+    },
+  },
+};
+
+const trafficChartoptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      display: true,
+      position: "bottom",
+    },
+    tooltip: {
+      enabled: true,
+      callbacks: {
+        label: (context) => `${context.label}: ${context.raw}%`,
+      },
+    },
+  },
+};
 
 const analyticsStats = [
   { label: "Gross sales", value: "$128,430", change: "18.4%", icon: ChartNoAxesCombined },
@@ -31,6 +87,33 @@ const analyticsStats = [
 
 export default function Analytics() {
   const [metric, setMetric] = useState("revenue");
+
+  const revenueChartData = {
+    labels: revenue.map((item) => item.month),
+    datasets: [
+      {
+        label: metric,
+        data: revenue.map((item) => item[metric]),
+        backgroundColor: "#6558d3",
+        borderRadius: 5,
+        borderSkipped: false,
+        barPercentage: 0.65,
+      },
+    ],
+  };
+
+  const trafficSourceData = {
+    labels: ["Direct", "Social", "Search", "Referral"],
+    datasets: [
+      {
+        data: [42, 28, 20, 10],
+        backgroundColor: ["#6558d3", "#9b91eb", "#c3bdf6", "#e6e3fc"],
+        borderWidth: 0,
+        hoverOffset: 6,
+      },
+    ],
+  };
+
   return (
     <>
       <PageTitle
@@ -57,15 +140,9 @@ export default function Analytics() {
             </select>
           </div>
           <div className="chart">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={revenue}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="month" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey={metric} fill="#6558d3" radius={[5, 5, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+            <div style={{ width: "100%", height: 300 }}>
+              <Bar data={revenueChartData} options={revenueChartoptions} />
+            </div>
           </div>
         </section>
         <section className="panel activity-panel">
@@ -76,27 +153,9 @@ export default function Analytics() {
             </div>
           </div>
           <div className="chart">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={[
-                    { name: "Direct", value: 42 },
-                    { name: "Social", value: 28 },
-                    { name: "Search", value: 20 },
-                    { name: "Referral", value: 10 },
-                  ]}
-                  dataKey="value"
-                  nameKey="name"
-                  outerRadius={90}
-                  label
-                >
-                  {["#6558d3", "#9b91eb", "#c3bdf6", "#e6e3fc"].map((c, i) => (
-                    <Cell key={i} fill={c} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+            <div style={{ width: "100%", height: 250 }}>
+              <Pie data={trafficSourceData} options={trafficChartoptions} />
+            </div>
           </div>
         </section>
       </div>
