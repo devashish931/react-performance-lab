@@ -6,4 +6,5 @@ export const navigation = [
   { label: "Orders", icon: ShoppingCart, path: "/orders", count: 8 },
   { label: "Customers", icon: Users, path: "/customers" },
   { label: "Analytics", icon: ChartNoAxesCombined, path: "/analytics" },
+  { label: "Performance Stats", icon: ChartNoAxesCombined, path: "/performance-comparison" },
 ];

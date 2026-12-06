@@ -1,0 +1,17 @@
+export const LABELS = {
+  performance: "Performance",
+  accessibility: "Accessibility",
+  bestPractices: "Best Practices",
+  seo: "SEO",
+  firstContentfulPaint: "First Contentful Paint",
+  largestContentfulPaint: "Largest Contentful Paint",
+  cumulativeLayoutShift: "Cumulative Layout Shift",
+  totalBlockingTime: "Total Blocking Time",
+  speedIndex: "Speed Index",
+  totalFiles: "Total Files",
+  totalSize: "Total Size",
+  count: "File Count",
+  raw: "Raw Size",
+  gzip: "Gzip Size",
+  brotli: "Brotli Size",
+};
