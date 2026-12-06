@@ -1,0 +1,18 @@
+.btn {
+  border: 1px solid #6558d3;
+  background: #6558d3;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font: 600 12px "DM Sans";
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  background: #fff;
+  color: #555;
+  border-color: #e8e8ef;
+}

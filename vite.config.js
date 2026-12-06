@@ -6,7 +6,18 @@ const shouldAnalyze = process.env.ANALYZE === "true";
 
 export default defineConfig({
   plugins: [
-    react(),
+    react({
+      babel: {
+        plugins: [
+          [
+            "babel-plugin-react-compiler",
+            {
+              target: "18",
+            },
+          ],
+        ],
+      },
+    }),
     shouldAnalyze &&
       analyzer({
         analyzerMode: "static",
@@ -18,4 +29,9 @@ export default defineConfig({
         summary: true,
       }),
   ],
+  resolve: {
+    alias: {
+      "react/compiler-runtime": "react-compiler-runtime",
+    },
+  },
 });

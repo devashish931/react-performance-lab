@@ -1,0 +1,11 @@
+.mini-avatar {
+  width: 28px;
+  height: 28px;
+  background: #f0edff;
+  color: #6659d3;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 700;
+}

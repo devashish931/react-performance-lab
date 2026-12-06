@@ -1,0 +1,95 @@
+header {
+  height: 70px;
+  background: #fff;
+  border-bottom: 1px solid #ececf2;
+  display: flex;
+  align-items: center;
+  padding: 0 34px;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.crumb {
+  color: #999;
+  font-size: 13px;
+}
+
+.crumb span {
+  padding: 0 9px;
+}
+
+.crumb b {
+  color: #333;
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.global-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #f8f8fb;
+  border: 1px solid #eeeef3;
+  border-radius: 8px;
+  padding: 0 11px;
+  color: #999;
+}
+
+.global-search input {
+  border: 0;
+  background: transparent;
+  outline: 0;
+  height: 36px;
+  width: 180px;
+  font: inherit;
+}
+
+.global-search kbd {
+  font-size: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+
+.iconbtn {
+  border: 0;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  position: relative;
+  padding: 6px;
+}
+
+.iconbtn i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ef6b6b;
+  border-radius: 50%;
+  right: 5px;
+  top: 4px;
+}
+
+.dark header {
+  background: #222233;
+  color: #eee;
+  border-color: #38384a;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 0 14px;
+  }
+
+  .crumb,
+  .global-search {
+    display: none;
+  }
+}
