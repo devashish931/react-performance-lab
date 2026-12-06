@@ -1,0 +1,27 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 34px;
+}
+
+@media (max-width: 1050px) {
+  .content {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 700px) {
+  .content {
+    padding: 20px 13px;
+  }
+}

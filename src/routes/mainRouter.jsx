@@ -3,8 +3,8 @@ import { lazy, Suspense } from "react";
 
 const DashboardPage = lazy(() => import("../pages/dashboard/dashboardPage"));
 const ProductsPage = lazy(() => import("../pages/products/productsPage"));
-const OrdersPage = lazy(() => import("../pages/orders/components/ordersPage"));
-const CustomersPage = lazy(() => import("../pages/customers/components/customersPage"));
+const OrdersPage = lazy(() => import("../pages/orders/ordersPage"));
+const CustomersPage = lazy(() => import("../pages/customers/customersPage"));
 const AnalyticsPage = lazy(() => import("../pages/analytics/analyticsPage"));
 
 export default function MainRouter() {

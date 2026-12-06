@@ -1,13 +1,13 @@
 import { Activity, ChartNoAxesCombined, MoreHorizontal, Plus, Search, Users } from "lucide-react";
-import Button from "../../../components/button";
-import PageTitle from "../../../components/pageTitle";
-import StatsGrid from "../../../components/statsGrid";
-import SearchInput from "../../../components/searchInput";
-import { useDataTable } from "../../../hooks/useDataTable";
-import FilterSelect from "../../../components/filterSelect";
-import TablePagination from "../../../components/tablePagination";
-import CustomerTable from "../customerTable";
-import { customers } from "../../../data/customers";
+import Button from "../../components/button";
+import PageTitle from "../../components/pageTitle";
+import StatsGrid from "../../components/statsGrid";
+import SearchInput from "../../components/searchInput";
+import { useDataTable } from "../../hooks/useDataTable";
+import FilterSelect from "../../components/filterSelect";
+import TablePagination from "../../components/tablePagination";
+import CustomerTable from "./components/customerTable";
+import { customers } from "../../data/customers";
 
 export default function Customers() {
   const { query, updateQuery, sort, setSort, page, setPage, filtered } = useDataTable({

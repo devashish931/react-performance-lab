@@ -1,0 +1,19 @@
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.product-cell small {
+  display: block;
+  color: #aaa;
+  margin-top: 4px;
+  font-size: 10px;
+}
+
+.product-cell img {
+  width: 38px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 5px;
+}

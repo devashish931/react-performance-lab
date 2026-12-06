@@ -1,0 +1,37 @@
+.panel {
+  background: #fff;
+  border: 1px solid #ececf2;
+  border-radius: 11px;
+  padding: 19px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-head h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.panel-head p {
+  margin: 0;
+  color: #9292a2;
+  font-size: 13px;
+}
+
+.panel-head p {
+  font-size: 11px;
+}
+
+.dark .panel {
+  background: #222233;
+  color: #eee;
+  border-color: #38384a;
+}
+
+@media (max-width: 1050px) {
+  /* Panel layout adapts through the dashboard grid. */
+}

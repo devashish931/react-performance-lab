@@ -1,6 +1,7 @@
 import { MoreHorizontal } from "lucide-react";
 import { money } from "../../../shared/utils";
 import { format } from "date-fns";
+import "../../../styles/customer-row.css";
 
 export default function CustomerRow({ customer, selected, onSelectionChange, onAction }) {
   const { id, name, email, orders, spent, joined } = customer;

@@ -1,5 +1,5 @@
-import CustomerRow from "./components/customerRow";
-import OrderRow from "../orders/components/orderRow";
+import CustomerRow from "./customerRow";
+import "../../../styles/data-table.css";
 
 export default function CustomerTable({ rows }) {
   return (

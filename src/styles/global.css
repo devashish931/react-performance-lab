@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background: #f7f8fc;
+  color: #202033;
+  font-size: 14px;
+}
+
+/* Shared utility classes */
+.muted {
+  color: #999;
+}
+
+.positive {
+  color: #21a477;
+}
+
+.negative {
+  color: #df6969;
+}
+
+.compact {
+  margin-bottom: 18px;
+}
+
+.inline-note,
+.toast {
+  padding: 10px 16px;
+  background: #f0efff;
+  color: #5c50c8;
+  font-size: 12px;
+}
+
+.toast {
+  position: fixed;
+  right: 25px;
+  top: 80px;
+  z-index: 10;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px #0001;
+}
+
+.status {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #edf8f3;
+  color: #26956e;
+}
+
+.status.pending {
+  background: #fff6e7;
+  color: #c68a28;
+}
+
+.status.refunded,
+.status.cancelled,
+.status.draft {
+  background: #f2f2f5;
+  color: #888;
+}
+
+.iconbtn,
+.dots {
+  border: 0;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  position: relative;
+  padding: 6px;
+}
+.iconbtn i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ef6b6b;
+  border-radius: 50%;
+  right: 5px;
+  top: 4px;
+}
+
+/* Theme root */
+.dark {
+  background: #171725;
+  color: #eee;
+}
+
+@media (max-width: 1050px) {
+  /* Responsive layout rules are colocated with their components. */
+}

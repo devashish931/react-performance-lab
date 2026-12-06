@@ -1,6 +1,7 @@
 import { MoreHorizontal } from "lucide-react";
 import { money } from "../../../shared/utils";
 import { format } from "date-fns";
+import "../../../styles/order-row.css";
 
 export default function OrderRow({ order, selected, onSelectionChange, onAction }) {
   const { id, customer, email, status, amount, date } = order;

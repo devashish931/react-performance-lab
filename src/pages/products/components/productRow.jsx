@@ -1,5 +1,6 @@
 import { MoreHorizontal } from "lucide-react";
 import { money } from "../../../shared/utils";
+import "../../../styles/product-row.css";
 
 export default function ProductRow({ product, selected, onSelectionChange, onAction }) {
   const { id, image, name, sales, sku, category, price, stock, status } = product;
