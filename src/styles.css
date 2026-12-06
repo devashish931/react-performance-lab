@@ -92,7 +92,8 @@ body {
   gap: 4px;
   margin-bottom: 24px;
 }
-.sidebar nav a {
+.sidebar nav a,
+.sidebar nav button {
   height: 40px;
   display: flex;
   align-items: center;
@@ -102,6 +103,7 @@ body {
   color: #747487;
   text-decoration: none;
   cursor: pointer;
+  border: none;
 }
 .sidebar nav a.active,
 .sidebar nav a:hover {
